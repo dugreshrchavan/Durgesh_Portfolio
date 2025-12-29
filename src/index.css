@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 37 99 235; /* Blue-600 */
+    --secondary: 168 85 247; /* Purple-500 */
+    --accent: 14 165 233; /* Sky-500 */
+    --background: 3 7 18; /* Gray-950 */
+    --surface: 15 23 42; /* Gray-900 */
+  }
+  
+  /* Dark theme (default) */
+  .theme-dark {
+    --primary: 37 99 235; /* Blue-600 */
+    --secondary: 168 85 247; /* Purple-500 */
+    --accent: 14 165 233; /* Sky-500 */
+    --background: 3 7 18; /* Gray-950 */
+    --surface: 15 23 42; /* Gray-900 */
+  }
+  
+  /* Professional theme */
+  .theme-professional {
+    --primary: 79 70 229; /* Indigo-600 */
+    --secondary: 6 182 212; /* Cyan-500 */
+    --accent: 245 158 11; /* Amber-500 */
+    --background: 2 6 23; /* Slate-950 */
+    --surface: 15 23 42; /* Slate-900 */
+  }
+  
+  /* Modern theme */
+  .theme-modern {
+    --primary: 236 72 153; /* Pink-500 */
+    --secondary: 139 92 246; /* Violet-500 */
+    --accent: 34 197 94; /* Green-500 */
+    --background: 9 9 11; /* Zinc-950 */
+    --surface: 24 24 27; /* Zinc-900 */
+  }
+  
+  /* Ocean theme */
+  .theme-ocean {
+    --primary: 14 165 233; /* Sky-500 */
+    --secondary: 6 182 212; /* Cyan-500 */
+    --accent: 34 197 94; /* Green-500 */
+    --background: 8 47 73; /* Blue-950 */
+    --surface: 12 74 110; /* Blue-900 */
+  }
+  
+  /* Warm theme */
+  .theme-warm {
+    --primary: 245 158 11; /* Amber-500 */
+    --secondary: 249 115 22; /* Orange-500 */
+    --accent: 234 88 12; /* Orange-600 */
+    --background: 28 25 23; /* Stone-950 */
+    --surface: 41 37 36; /* Stone-900 */
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--surface));
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, rgb(var(--primary)), rgb(var(--secondary)));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, rgba(var(--primary), 0.8), rgba(var(--secondary), 0.8));
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animation for gradient text */
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 3s ease infinite;
+}
+
+/* Custom utility classes */
+@layer utilities {
+  /* Gradient backgrounds */
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, rgb(var(--primary)), rgb(var(--secondary)));
+  }
+  
+  .bg-gradient-accent {
+    background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--primary)));
+  }
+  
+  .bg-gradient-surface {
+    background: linear-gradient(135deg, rgb(var(--surface)), rgba(var(--surface), 0.8));
+  }
+  
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, rgb(var(--primary)), rgb(var(--secondary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-accent {
+    background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--primary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Gradient borders */
+  .border-gradient {
+    border: 2px solid transparent;
+    background: linear-gradient(rgb(var(--background)), rgb(var(--background))) padding-box,
+                linear-gradient(135deg, rgb(var(--primary)), rgb(var(--secondary))) border-box;
+  }
+  
+  /* Glass effect */
+  .glass {
+    background: rgba(var(--surface), 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(var(--primary), 0.1);
+  }
+  
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(var(--primary), 0.15);
+  }
+  
+  /* Custom shadows */
+  .shadow-glow {
+    box-shadow: 0 0 20px rgba(var(--primary), 0.3);
+  }
+  
+  .shadow-glow-sm {
+    box-shadow: 0 0 10px rgba(var(--primary), 0.2);
+  }
+  
+  .shadow-glow-lg {
+    box-shadow: 0 0 30px rgba(var(--primary), 0.4);
+  }
+  
+  /* Custom transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .transition-bounce {
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  /* Custom animations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  /* Grid backgrounds */
+  .grid-bg {
+    background-image: 
+      linear-gradient(rgba(var(--primary), 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(var(--primary), 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  
+  .dot-bg {
+    background-image: radial-gradient(rgba(var(--primary), 0.2) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  
+  /* Card hover effects */
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Button animations */
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-shimmer::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      to right,
+      transparent 20%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 80%
+    );
+    transform: rotate(30deg);
+    transition: transform 0.6s;
+  }
+  
+  .btn-shimmer:hover::after {
+    transform: rotate(30deg) translate(10%, 10%);
+  }
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(var(--primary), 0.3);
+  color: white;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar for Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--primary)) rgb(var(--surface));
+}
